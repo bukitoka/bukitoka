@@ -7,7 +7,7 @@ export function GridBackground() {
     <div
       aria-hidden="true"
       data-grid-background
-      className="pointer-events-none fixed inset-0 -z-10 select-none overflow-hidden text-brand-600/10 dark:text-brand-300/8"
+      className="pointer-events-none fixed inset-0 -z-10 select-none overflow-hidden text-brand-600/6 dark:text-brand-300/5"
     >
       <svg
         aria-hidden="true"
@@ -31,16 +31,11 @@ export function GridBackground() {
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill={`url(#${gridId})`} />
-        <g fill="currentColor" opacity="0.35">
-          <rect x="128" y="128" width="64" height="64" />
-          <rect x="832" y="320" width="64" height="64" />
-          <rect x="1152" y="640" width="64" height="64" />
-        </g>
         <g
           fill="none"
           stroke="currentColor"
           strokeWidth="1"
-          className="text-brand-500/40 dark:text-brand-300/25"
+          className="text-brand-500/20 dark:text-brand-300/12"
         >
           <path
             data-grid-trace

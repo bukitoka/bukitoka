@@ -236,9 +236,6 @@ export function ResumeDocument() {
           <Link src={`mailto:${resume.email}`} style={styles.link}>
             {resume.email}
           </Link>
-          <Link src={resume.phoneLink} style={styles.link}>
-            {resume.phone}
-          </Link>
           <Text style={styles.link}>{resume.location}</Text>
           <Link src={resume.github} style={styles.link}>
             github.com/bukitoka

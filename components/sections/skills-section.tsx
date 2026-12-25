@@ -1,49 +1,45 @@
-import { Reveal } from "@/components/reveal"
 import { SectionLabel } from "@/components/sections/section-label"
 import { TechLogo } from "@/components/tech-logo"
-import { skills } from "@/data/profile"
+import { coreSkills, skills } from "@/data/profile"
 
+/** The layers of an app, top to bottom, with the main tools set large. */
 export function SkillsSection() {
   return (
-    <section className="py-12 md:py-20">
+    <section data-waypoint="Skills" className="py-10 md:py-14">
       <SectionLabel number="04">How I build it</SectionLabel>
-      <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-        {skills.map((skill, i) => (
-          <Reveal
-            key={skill.title}
-            delay={i * 0.12}
-            className="grid grid-cols-[2.5rem_1fr] gap-x-4 md:block"
-          >
-            <div
-              aria-hidden="true"
-              className="row-span-2 flex size-10 items-center justify-center border border-border md:mb-6 md:size-12"
-            >
-              {i === 0 ? (
-                <span className="size-6 rounded-full bg-brand-300" />
-              ) : i === 1 ? (
-                <span className="size-6 bg-brand-300" />
-              ) : i === 2 ? (
-                <span className="h-6 w-3 rounded-r-full bg-brand-300" />
-              ) : (
-                <span className="size-6 rotate-45 border-4 border-brand-300" />
-              )}
+      <div>
+        {skills.map((skill) => {
+          const items = skill.items.split(" · ")
+          return (
+            <div key={skill.title} data-layer>
+              <div className="grid gap-x-10 gap-y-4 py-5 md:grid-cols-[16rem_1fr] md:py-7">
+                <h3 className="text-base text-muted-foreground md:pt-2">
+                  {skill.title}
+                </h3>
+                <div className="min-w-0">
+                  <ul className="flex flex-wrap items-center gap-x-8 gap-y-3 font-heading text-3xl tracking-tight md:text-5xl">
+                    {items
+                      .filter((name) => coreSkills.includes(name))
+                      .map((name) => (
+                        <li
+                          key={name}
+                          className="inline-flex items-center gap-3 *:data-tech-logo:size-6 md:*:data-tech-logo:size-9"
+                        >
+                          <TechLogo name={name} />
+                          <span>{name}</span>
+                        </li>
+                      ))}
+                  </ul>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {items
+                      .filter((name) => !coreSkills.includes(name))
+                      .join(", ")}
+                  </p>
+                </div>
+              </div>
             </div>
-            <h3 className="font-heading text-2xl tracking-tight">
-              {skill.title}
-            </h3>
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-3 text-sm text-muted-foreground md:mt-4">
-              {skill.items.split(" · ").map((name) => (
-                <li
-                  key={name}
-                  className="inline-flex min-h-7 items-center gap-2"
-                >
-                  <TechLogo name={name} />
-                  <span>{name}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        ))}
+          )
+        })}
       </div>
     </section>
   )

@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test"
+import { reveal } from "../lib/contact"
+
+const openArcade = (page: import("@playwright/test").Page) =>
+  page.getByRole("button", { name: "Take a small detour", exact: true }).click()
 
 test("profile and resume are available without JavaScript", async ({
   browser,
@@ -111,36 +115,27 @@ test("layouts fit narrow phones through desktop with reduced motion", async ({
   expect(errors).toEqual([])
 })
 
-test("scroll drives the progress bar and artwork, and reduced motion keeps artwork still", async ({
+test("the hiker tracks progress, and its stops jump to sections", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.goto("/")
-  const progress = page.locator("[data-scroll-progress]")
-  const artwork = page.locator("[data-parallax]").first()
-  const initialTransform = await artwork.evaluate(
-    (element) => getComputedStyle(element).transform,
-  )
-  await page.locator("#about").scrollIntoViewIfNeeded()
+  const trail = page.getByRole("navigation", {
+    name: "Sections along the trail",
+  })
+  const hiker = page.locator("[data-hiker]")
+  const start = (await hiker.boundingBox())?.x ?? 0
+  await trail.getByRole("button", { name: "Go to About" }).click()
+  await expect(
+    trail.getByRole("button", { name: "Go to About" }),
+  ).toHaveAttribute("aria-current", "step")
   await expect
-    .poll(() =>
-      progress.evaluate((element) => {
-        const transform = getComputedStyle(element).transform
-        return transform !== "none" && new DOMMatrixReadOnly(transform).a > 0.1
-      }),
-    )
-    .toBe(true)
-  await expect
-    .poll(() =>
-      artwork.evaluate((element) => getComputedStyle(element).transform),
-    )
-    .not.toBe(initialTransform)
+    .poll(async () => (await hiker.boundingBox())?.x ?? 0)
+    .toBeGreaterThan(start + 100)
+  await expect(page.locator("#about")).toBeInViewport()
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect(artwork).toHaveCSS("transform", "none")
-  await expect(page.locator("[data-scroll-ribbon]")).toHaveCSS(
-    "transform",
-    "none",
-  )
+  await expect(trail).toHaveCount(0)
+  await expect(page.locator("[data-page]").first()).toHaveCSS("opacity", "1")
 })
 
 test("mobile navigation and touch controls are usable without parallax", async ({
@@ -170,14 +165,6 @@ test("mobile navigation and touch controls are usable without parallax", async (
   }
   await nav.getByRole("link", { name: "About", exact: true }).click()
   await expect(page).toHaveURL(/#about$/)
-  await expect(page.locator("[data-parallax]").first()).toHaveCSS(
-    "transform",
-    "none",
-  )
-  await expect(page.locator("[data-parallax]").last()).toHaveCSS(
-    "transform",
-    "none",
-  )
   await context.close()
 })
 
@@ -187,6 +174,7 @@ test("arcade supports platform movement, jumping, and switching games on mobile"
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
+  await openArcade(page)
   await page.locator("[data-arcade]").scrollIntoViewIfNeeded()
   await expect(page.locator("[data-whatsapp-link]")).not.toBeVisible()
   const platform = page.getByRole("application", {
@@ -260,7 +248,7 @@ test("the mobile opening leads into the story before the optional playground", a
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
   await page.evaluate(() => document.fonts.ready)
-  const hero = page.locator("main > section").first()
+  const hero = page.locator("main section").first()
   await expect(hero.getByRole("heading", { level: 1 })).toContainText(
     "with paperwork.",
   )
@@ -274,21 +262,21 @@ test("the mobile opening leads into the story before the optional playground", a
     name: "Take a small detour",
     exact: true,
   })
-  await expect(detour).toHaveAttribute("aria-expanded", "true")
+  await expect(detour).toHaveAttribute("aria-expanded", "false")
   await expect(
     page.getByRole("button", { name: "Mini Jump", exact: true }),
-  ).toBeVisible()
+  ).not.toBeVisible()
   await read.click()
   await expect(page).toHaveURL(/#work$/)
   await expect(
     page.getByRole("heading", { name: /From loan forms/ }),
   ).toBeVisible()
-  await expect(page.locator("#experience details").first()).toContainText(
-    "MKM Honda",
-  )
+  const latest = page.locator("#experience details").first()
+  await expect(latest).toContainText("WineAdore")
+  await expect(latest).toHaveAttribute("open", "")
 })
 
-test("WhatsApp badge links to the resume number and respects reduced motion", async ({
+test("WhatsApp button links to the resume number and stays compact", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 740 })
@@ -300,26 +288,14 @@ test("WhatsApp badge links to the resume number and respects reduced motion", as
     exact: true,
   })
   await expect(badge).toBeVisible()
-  await expect(badge).toHaveAttribute("href", "https://wa.me/6287760474110")
+  await expect(badge).toHaveAttribute(
+    "href",
+    `https://wa.me/${reveal("whatsapp")}`,
+  )
   await expect(badge).toHaveAttribute("target", "_blank")
-  const ring = badge.locator("svg").first()
-  await expect(ring).toHaveCSS("animation-name", "spin")
-  await expect(ring).toHaveCSS("animation-duration", "45s")
-  const labelWidths = await ring
-    .locator("text")
-    .evaluateAll((labels) =>
-      labels.map((label) => (label as SVGTextElement).getComputedTextLength()),
-    )
-  expect(labelWidths).toHaveLength(4)
-  for (const width of labelWidths)
-    expect(width).toBeLessThan((2 * Math.PI * 40) / 4 - 12)
   const box = await badge.boundingBox()
-  expect(box?.width).toBe(80)
+  expect(box?.width).toBe(48)
   expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(320)
-  await badge.focus()
-  await expect(ring).toHaveCSS("animation-play-state", "paused")
-  await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect(ring).toHaveCSS("animation-name", "none")
 })
 
 test("background grid animates quietly on desktop and stays static on phones or reduced motion", async ({
@@ -373,6 +349,7 @@ test("Snake Xenzia supports play, scoring, touch steering, pause, and switching 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
+  await openArcade(page)
   await page.getByRole("button", { name: "Snake Xenzia", exact: true }).click()
   const game = page.locator("[data-snake-status]")
   await expect(game).toHaveAttribute("data-snake-status", "ready")
@@ -406,14 +383,14 @@ test("Snake Xenzia supports play, scoring, touch steering, pause, and switching 
   ).toBe(true)
 })
 
-test("hire me leads to contact and WineAdore uses an illustrated storefront", async ({
+test("hire me leads to contact and both projects show a screenshot", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
   const hire = page
-    .locator("main > section")
+    .locator("main section")
     .first()
     .getByRole("link", { name: "Hire me", exact: true })
   await expect(hire).toHaveAttribute("href", "#contact")
@@ -422,81 +399,35 @@ test("hire me leads to contact and WineAdore uses an illustrated storefront", as
     page.locator("header").getByRole("link", { name: "Hire me", exact: true }),
   ).toBeVisible()
   const storefront = page.getByRole("img", {
-    name: "WineAdore storefront illustration",
+    name: "WineAdore shop page with wine type and price filters",
     exact: true,
   })
   await storefront.scrollIntoViewIfNeeded()
   await expect(storefront).toBeVisible()
   await expect(
     page.getByRole("img", {
-      name: "AutoCRM dashboard illustration",
+      name: "AutoCRM dashboard with pipeline and follow-ups",
       exact: true,
     }),
   ).toBeVisible()
-  await expect(page.locator('img[src*="wineadore-storefront"]')).toHaveCount(0)
   await hire.click()
   await expect(page).toHaveURL(/#contact$/)
   await expect(page.locator("#contact").getByRole("heading")).toBeVisible()
 })
 
-test("section reveals and the hero replay when returning to them", async ({
+test("headings are in place at load and the role stops on full-stack", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.goto("/")
-  await page.evaluate(() => document.fonts.ready)
-  const heading = page.locator("#work h2")
-  const top = await page
-    .locator("#work")
-    .evaluate((element) => element.getBoundingClientRect().top + scrollY - 150)
-
-  function headingOffset() {
-    return heading.evaluate((element) => {
-      const transform = getComputedStyle(element).transform
-      if (transform === "none") return 0
-      const matrix = new DOMMatrixReadOnly(transform)
-      return Math.abs(matrix.m42) + Math.abs(matrix.b) * 100
-    })
+  for (const heading of await page.locator("h1, h1 span, main h2").all()) {
+    await expect(heading).toHaveCSS("transform", "none")
+    await expect(heading).toHaveCSS("opacity", "1")
   }
-  for (const visit of [1, 2]) {
-    await page.evaluate(() =>
-      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
-    )
-    await expect(
-      heading,
-      `leave section before visit ${visit}`,
-    ).not.toBeInViewport()
-    await page.evaluate(
-      () =>
-        new Promise((resolve) =>
-          requestAnimationFrame(() => requestAnimationFrame(resolve)),
-        ),
-    )
-    await page.evaluate(
-      (top) => window.scrollTo({ top, behavior: "instant" }),
-      top,
-    )
-    await expect
-      .poll(headingOffset, { message: `animation starts on visit ${visit}` })
-      .toBeGreaterThan(1)
-    await expect
-      .poll(headingOffset, { message: `animation finishes on visit ${visit}` })
-      .toBeLessThan(0.1)
-  }
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
-  const line = page.locator("h1 > span > span").first()
-  await expect
-    .poll(() =>
-      line.evaluate((element) => {
-        const value = getComputedStyle(element).transform
-        return value === "none" ? 0 : Math.abs(new DOMMatrixReadOnly(value).m42)
-      }),
-    )
-    .toBeGreaterThan(1)
-  await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect(line).toHaveCSS("transform", "none")
-  await expect.poll(headingOffset).toBeLessThan(0.1)
+  const role = page.locator("main section p[aria-hidden]").first()
+  await expect(role).toContainText("frontend engineer")
+  await page.waitForTimeout(5000)
+  await expect(role).toHaveText(/full-stack engineer\.$/)
 })
 
 test("resume stays light, works without JavaScript, and generates a fresh PDF download", async ({
@@ -571,7 +502,7 @@ test("viewing the light resume preserves the portfolio theme and the download wo
   await page.goto("/")
   await page.getByRole("button", { name: "dark theme", exact: true }).click()
   await page
-    .locator("main > section")
+    .locator("main section")
     .first()
     .getByRole("link", { name: "View résumé", exact: true })
     .click()
@@ -604,26 +535,28 @@ test("experience timeline follows scrolling, replays, and respects reduced motio
     )
 
   await expect(entries).toHaveCount(5)
-  await expect(entries.first()).toContainText("ITB STIKOM Bali")
-  await expect(entries.nth(1)).toContainText("MKM Honda")
+  await expect(entries.first()).toContainText("WineAdore")
+  await expect(entries.last()).toContainText("ITB STIKOM Bali")
   await expect(page.locator("#experience details").first()).not.toContainText(
     "Laravel",
   )
   await expect.poll(scale).toBeLessThan(0.01)
-  await entries
-    .first()
-    .evaluate((element) =>
-      element.scrollIntoView({ block: "center", behavior: "instant" }),
-    )
-  await expect.poll(scale).toBeGreaterThan(0.2)
+  const arrive = () =>
+    page
+      .locator("[data-scene]")
+      .nth(4)
+      .evaluate((scene: HTMLElement) =>
+        window.scrollTo({
+          top: scene.offsetTop + Number(scene.dataset.rest),
+          behavior: "instant",
+        }),
+      )
+  await arrive()
+  await expect.poll(scale).toBeGreaterThan(0.9)
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
   await expect.poll(scale).toBeLessThan(0.01)
-  await entries
-    .first()
-    .evaluate((element) =>
-      element.scrollIntoView({ block: "center", behavior: "instant" }),
-    )
-  await expect.poll(scale).toBeGreaterThan(0.2)
+  await arrive()
+  await expect.poll(scale).toBeGreaterThan(0.9)
 
   await page.emulateMedia({ reducedMotion: "reduce" })
   for (const line of await page.locator("[data-experience-progress]").all()) {
@@ -742,6 +675,7 @@ test("homepage racing replaces the plane and supports steering, distance, pause,
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
+  await openArcade(page)
   await expect(page.locator("[data-flight-state]")).toHaveCount(0)
   await page.getByRole("button", { name: "Arcade Racer", exact: true }).click()
   const racer = page.getByRole("application", { name: "Arcade racing game" })
@@ -823,6 +757,7 @@ test("arcade restores saved worlds and checkpoints without starting automaticall
   })
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
+  await openArcade(page)
   const jump = page.locator("[data-platform-status]")
   await expect(jump).toHaveAttribute("data-platform-status", "ready")
   await page
@@ -859,6 +794,7 @@ test("snake best score persists after reload and blocked storage does not break 
   await page.clock.install()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto("/")
+  await openArcade(page)
   await page.getByRole("button", { name: "Snake Xenzia", exact: true }).click()
   await page.getByRole("button", { name: "Start game", exact: true }).click()
   await page.clock.runFor(700)
@@ -872,6 +808,7 @@ test("snake best score persists after reload and blocked storage does not break 
     )
     .toBe(1)
   await page.reload()
+  await openArcade(page)
   await page.getByRole("button", { name: "Snake Xenzia", exact: true }).click()
   await expect(page.locator("[data-snake-status]")).toContainText("Best 01")
 
@@ -888,6 +825,7 @@ test("snake best score persists after reload and blocked storage does not break 
     }
   })
   await blocked.goto("/")
+  await openArcade(blocked)
   await blocked
     .getByRole("button", { name: "Start adventure", exact: true })
     .click()
@@ -942,7 +880,7 @@ test("404 flight continues an unlocked boss level and renders its attacks", asyn
   ).toBe(true)
 })
 
-test("mobile arcade opens by default and suppresses selection and long-press menus", async ({
+test("mobile arcade stays folded until asked for and suppresses selection and long-press menus", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -951,6 +889,8 @@ test("mobile arcade opens by default and suppresses selection and long-press men
     name: "Take a small detour",
     exact: true,
   })
+  await expect(toggle).toHaveAttribute("aria-expanded", "false")
+  await toggle.click()
   await expect(toggle).toHaveAttribute("aria-expanded", "true")
   const start = page.getByRole("button", {
     name: "Start adventure",
@@ -970,6 +910,7 @@ test("mobile arcade opens by default and suppresses selection and long-press men
   await expect(start).not.toBeVisible()
   await expect(toggle).toHaveAttribute("aria-expanded", "false")
   await page.setViewportSize({ width: 1440, height: 900 })
+  await toggle.click()
   expect(await contextMenuAllowed()).toBe(true)
 
   await page.setViewportSize({ width: 390, height: 844 })
@@ -1003,4 +944,115 @@ test("Grune is described as a warehouse app on the website and resume", async ({
     .last()
   await expect(entry).toContainText("warehouse app")
   await expect(entry).not.toContainText(/\bERP\b/i)
+})
+
+test("each section takes the screen in turn, and reduced motion gives a plain page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.goto("/")
+  const pages = page.locator("[data-page]")
+  await expect(pages).toHaveCount(7)
+  await expect(pages.nth(0)).toHaveCSS("opacity", "1")
+  await expect(pages.nth(2)).toHaveCSS("opacity", "0")
+
+  const nav = page.getByRole("navigation", { name: "Main navigation" })
+  await nav.getByRole("link", { name: "About" }).click()
+  await expect(page).toHaveURL(/#about$/)
+  await expect(pages.nth(3)).toHaveCSS("opacity", "1")
+  await expect(pages.nth(3)).toHaveCSS("transform", "none")
+  await expect(pages.nth(2)).toHaveCSS("opacity", "0")
+
+  // Page Down hands over to exactly the next section.
+  await page.keyboard.press("PageDown")
+  await expect(pages.nth(4)).toHaveCSS("opacity", "1")
+  await expect(pages.nth(4)).toHaveCSS("transform", "none")
+  await expect(pages.nth(3)).toHaveCSS("opacity", "0")
+
+  // Tabbing into a section that is not showing brings it on screen.
+  await nav.getByRole("link", { name: "Selected work" }).focus()
+  await page.locator("#work a").first().focus()
+  await expect(pages.nth(1)).toHaveCSS("opacity", "1")
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  for (const section of await pages.all()) {
+    await expect(section).toHaveCSS("opacity", "1")
+    await expect(section).toHaveCSS("transform", "none")
+  }
+})
+
+test("a shared link opens on its section", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto("/#contact")
+  const contact = page.locator("#contact")
+  await expect(page.locator("[data-page]").filter({ has: contact })).toHaveCSS(
+    "opacity",
+    "1",
+  )
+  await expect(contact).toBeInViewport()
+})
+
+test("the hiker raises the summit flag at the last section", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  await page.goto("/")
+  const raised = page.locator("[data-raised-flag]")
+  const planted = page.locator("[data-summit-flag]")
+  await expect(planted).toBeVisible()
+  await expect(raised).toHaveCount(0)
+  await page.getByRole("button", { name: "Go to Contact" }).click()
+  await expect(raised).toHaveCount(1)
+  await expect(planted).not.toBeVisible()
+  await page.getByRole("button", { name: "Go to Start" }).click()
+  // Put back first, then walk down.
+  await expect(page.locator("[data-hiker]")).toHaveAttribute(
+    "data-flag",
+    "putting",
+  )
+  await expect(raised).toHaveCount(0)
+  await expect(planted).toBeVisible()
+  await expect(page.getByRole("link", { name: /Back to top/ })).toHaveCount(0)
+})
+
+test("pages send security headers and load under them without violations", async ({
+  page,
+}) => {
+  const blocked: string[] = []
+  page.on("console", (message) => {
+    if (message.text().includes("Content Security Policy"))
+      blocked.push(message.text())
+  })
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  for (const path of ["/", "/resume", "/missing-page"]) {
+    const response = await page.goto(path, { waitUntil: "networkidle" })
+    const headers = response?.headers() ?? {}
+    expect(headers["content-security-policy"]).toContain(
+      "frame-ancestors 'none'",
+    )
+    expect(headers["x-content-type-options"]).toBe("nosniff")
+    expect(headers["x-powered-by"]).toBeUndefined()
+  }
+  expect(blocked).toEqual([])
+})
+
+test("email and number are kept out of served pages but work in the browser", async ({
+  page,
+}) => {
+  const email = /kusuma\.jaya\d+@|mailto:/
+  const phone = new RegExp(`${reveal("whatsapp").slice(-8)}|wa\\.me|tel:`)
+  for (const path of ["/", "/resume", "/missing-page"]) {
+    const html = await (await page.request.get(path)).text()
+    expect(html).not.toMatch(email)
+    expect(html).not.toMatch(phone)
+  }
+  await page.goto("/")
+  await expect(
+    page.getByRole("link", { name: "Email Kusuma" }),
+  ).toHaveAttribute("href", /^mailto:/)
+  await expect(page.locator("#contact a[href^='mailto:']")).toContainText("@")
+  await page.goto("/resume")
+  await expect(page.locator("address a[href^='mailto:']")).toContainText("@")
+  await expect(page.locator("main")).not.toContainText("877")
 })

@@ -1,8 +1,8 @@
 "use client"
 
 import { ArrowUpRight } from "lucide-react"
-import { motion, useInView } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { motion } from "motion/react"
+import { useEffect, useState } from "react"
 import { ThemePicker } from "@/components/theme-picker"
 import { Button } from "@/components/ui/button"
 import { useReducedMotion } from "@/lib/use-motion-preference"
@@ -15,12 +15,17 @@ const links = [
 
 export function SiteNavigation() {
   const reduce = useReducedMotion()
-  const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { amount: 0.2 })
   const [active, setActive] = useState("")
   const [preview, setPreview] = useState<string | null>(null)
 
   useEffect(() => {
+    // On the 3D stage sections overlap, so the stage says which one is showing.
+    if (!reduce) {
+      const follow = (event: Event) =>
+        setActive((event as CustomEvent<string>).detail)
+      window.addEventListener("scene", follow)
+      return () => window.removeEventListener("scene", follow)
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         const section = entries.find((entry) => entry.isIntersecting)
@@ -33,23 +38,11 @@ export function SiteNavigation() {
       if (section) observer.observe(section)
     }
     return () => observer.disconnect()
-  }, [])
+  }, [reduce])
 
   return (
-    <header ref={ref} id="top" className="border-b border-border">
-      <motion.div
-        className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 sm:flex-nowrap sm:px-6 sm:py-5 md:px-12"
-        initial={false}
-        animate={
-          reduce || !inView
-            ? { y: 0, opacity: 1 }
-            : { y: [-12, 0], opacity: [0.6, 1] }
-        }
-        transition={{
-          duration: reduce || !inView ? 0 : 0.65,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-      >
+    <header id="top">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 sm:flex-nowrap sm:px-6 sm:py-5 md:px-12">
         <a
           href="#top"
           aria-label="Kusuma home"
@@ -113,7 +106,7 @@ export function SiteNavigation() {
           </Button>
           <ThemePicker />
         </div>
-      </motion.div>
+      </div>
     </header>
   )
 }

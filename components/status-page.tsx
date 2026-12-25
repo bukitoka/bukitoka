@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
+import { EmailLink } from "@/components/contact"
 import { PlaneGame } from "@/components/plane-game"
 import { ThemePicker } from "@/components/theme-picker"
 import { Button } from "@/components/ui/button"
@@ -110,12 +111,9 @@ export function StatusPage({
         )}
       </main>
       <footer className="border-t border-border py-5 text-sm text-muted-foreground">
-        <a
-          href="mailto:kusuma.jaya1512@gmail.com"
-          className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
-        >
+        <EmailLink className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
           Need a hand? Email Kusuma.
-        </a>
+        </EmailLink>
       </footer>
     </div>
   )

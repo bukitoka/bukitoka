@@ -8,6 +8,10 @@ export const projects = [
     outcome: "Initial page loads reduced by approximately 30%.",
     stack: ["React 19", "TypeScript", "Custom SSR"],
     href: "https://wineadore.com",
+    shot: {
+      src: "/work/wineadore.jpg",
+      alt: "WineAdore shop page with wine type and price filters",
+    },
     kind: "wine",
     year: "2025–2026",
     notes: [
@@ -24,6 +28,10 @@ export const projects = [
     outcome: "Follow-ups and data updates handled by background workflows.",
     stack: ["FastAPI", "React", "PostgreSQL", "n8n"],
     href: "https://auto-crm-wheat.vercel.app/",
+    shot: {
+      src: "/work/autocrm-dashboard.jpg",
+      alt: "AutoCRM dashboard with pipeline and follow-ups",
+    },
     kind: "crm",
     year: "2026",
     notes: [
@@ -80,6 +88,17 @@ export const experience = [
       "Supported the systems after launch and resolved production issues.",
     ],
   },
+]
+
+export const coreSkills = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Python",
+  "Go",
+  "PHP",
+  "PostgreSQL",
+  "Docker",
 ]
 
 export const skills = [

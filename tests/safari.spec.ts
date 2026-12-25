@@ -5,6 +5,9 @@ test.describe("mobile Safari Snake", () => {
     page,
   }) => {
     await page.goto("/")
+    await page
+      .getByRole("button", { name: "Take a small detour", exact: true })
+      .tap()
     await page.getByRole("button", { name: "Snake Xenzia", exact: true }).tap()
     const game = page.locator("[data-snake-status]")
     await page.getByRole("button", { name: "Start game", exact: true }).tap()

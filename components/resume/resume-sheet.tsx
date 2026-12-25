@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { EmailLink } from "@/components/contact"
 import { resume } from "@/data/resume"
 
 function ResumeMark() {
@@ -69,18 +70,7 @@ export function ResumeSheet() {
           <ResumeMark />
         </header>
         <address className="mb-6 flex flex-wrap gap-x-5 gap-y-2 text-sm not-italic text-brand-600">
-          <a
-            href={`mailto:${resume.email}`}
-            className="min-h-8 break-all underline-offset-4 hover:underline"
-          >
-            {resume.email}
-          </a>
-          <a
-            href={resume.phoneLink}
-            className="min-h-8 underline-offset-4 hover:underline"
-          >
-            {resume.phone}
-          </a>
+          <EmailLink className="min-h-8 break-all underline-offset-4 hover:underline" />
           <span>{resume.location}</span>
           <a
             href={resume.github}

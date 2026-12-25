@@ -34,5 +34,4 @@ I build web apps, backend APIs, and automated workflows.
 
 ### 🤝 Say hello
 
-[![Email](https://img.shields.io/badge/Email-235347?style=for-the-badge&logo=gmail&logoColor=DAF1DE)](mailto:kusuma.jaya1512@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-235347?style=for-the-badge)](https://www.linkedin.com/in/kusumajy/)

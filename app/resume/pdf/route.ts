@@ -3,7 +3,8 @@ import { createElement } from "react"
 import { ResumeDocument } from "@/components/resume/resume-document"
 
 export const runtime = "nodejs"
-export const dynamic = "force-dynamic"
+// Built once: a visitor cannot make the server render a PDF again and again.
+export const dynamic = "force-static"
 
 export async function GET() {
   try {

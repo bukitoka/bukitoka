@@ -1,4 +1,5 @@
 import { experience, projects } from "@/data/profile"
+import { reveal } from "@/lib/contact"
 
 export const resume = {
   name: "I Ketut Kusumajaya",
@@ -7,9 +8,7 @@ export const resume = {
   focus: "Web applications · AI & workflow integration",
   summary:
     "Full-stack software engineer with 5+ years of experience building and shipping web applications and business software. Work spans CRM, e-commerce, and ERP systems, including frontend interfaces, backend APIs, payments, cloud deployment, and practical workflow automation.",
-  email: "kusuma.jaya1512@gmail.com",
-  phone: "+62 87760474110",
-  phoneLink: "tel:+6287760474110",
+  email: reveal("email"),
   location: "Bali, Indonesia",
   github: "https://github.com/bukitoka",
   linkedin: "https://linkedin.com/in/kusumajy",

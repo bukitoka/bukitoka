@@ -20,22 +20,10 @@ function createMediaQueryStore(query: string) {
 
 const reducedMotion = createMediaQueryStore("(prefers-reduced-motion: reduce)")
 
-const limitedMotion = createMediaQueryStore(
-  "(prefers-reduced-motion: reduce), (max-width: 767px), (hover: none)",
-)
-
 export function useReducedMotion() {
   return useSyncExternalStore(
     reducedMotion.subscribe,
     reducedMotion.getSnapshot,
     reducedMotion.getServerSnapshot,
-  )
-}
-
-export function useLimitedMotion() {
-  return useSyncExternalStore(
-    limitedMotion.subscribe,
-    limitedMotion.getSnapshot,
-    limitedMotion.getServerSnapshot,
   )
 }
