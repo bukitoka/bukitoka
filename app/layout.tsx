@@ -14,14 +14,6 @@ export const metadata: Metadata = {
     title: "Kusuma Jaya · Software Engineer",
     description:
       "From customer records on paper to warehouse systems, a wine marketplace, and sales automation.",
-    images: [
-      {
-        url: "/portrait.jpeg",
-        width: 362,
-        height: 429,
-        alt: "I Ketut Kusumajaya",
-      },
-    ],
   },
 }
 

@@ -10,7 +10,6 @@
     "format": "biome check --write .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "test:unit": "bun test tests/*.test.ts",
     "tailwind:upgrade": "bunx @tailwindcss/upgrade"
   },
   "dependencies": {
@@ -37,5 +36,5 @@
     "tailwindcss": "^4.3.5",
     "typescript": "7.1.2"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.5.0"
 }

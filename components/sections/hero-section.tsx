@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowUpRight, FileText } from "lucide-react"
-import { Arcade } from "@/components/detour/arcade"
-import { Portrait } from "@/components/portrait"
+import { CareerTrail } from "@/components/career-trail"
 import { RotatingRole } from "@/components/rotating-role"
 import { HeroTitle } from "@/components/scroll-effects"
 import { Button } from "@/components/ui/button"
@@ -57,7 +56,7 @@ export function HeroSection() {
           data-layer
           className="mx-auto w-full min-w-0 max-w-lg lg:ml-auto lg:mr-0 lg:max-w-none lg:pb-2"
         >
-          <Arcade cover={<Portrait />} />
+          <CareerTrail />
         </div>
       </div>
     </section>

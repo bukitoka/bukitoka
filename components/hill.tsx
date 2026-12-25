@@ -23,8 +23,7 @@ const trail = [
   [77, 42],
   [90, 36],
 ]
-// The trail stops short of the chat button on smaller screens.
-const area = "absolute inset-y-0 left-0 right-16 lg:right-0"
+const area = "absolute inset-0"
 const indexes = trail.map((_, index) => index)
 const trailLine = `M${trail.map((point) => point.join(" ")).join(" L")}`
 const summitIndex = trail.length - 1
@@ -251,7 +250,7 @@ export function Hill() {
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className={`${area} h-full w-[calc(100%-4rem)] overflow-visible lg:w-full`}
+          className={`${area} size-full overflow-visible`}
           aria-hidden="true"
         >
           <path
@@ -272,7 +271,7 @@ export function Hill() {
         <motion.svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className={`${area} h-full w-[calc(100%-4rem)] lg:w-full`}
+          className={`${area} size-full`}
           style={{ clipPath: walked }}
           aria-hidden="true"
         >

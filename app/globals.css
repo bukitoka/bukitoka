@@ -73,7 +73,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
-    /* Keeps focused controls above the floating WhatsApp button. */
+    /* Keeps focused controls clear of the hill along the bottom. */
     scroll-padding-bottom: 7rem;
   }
   body {
@@ -111,25 +111,6 @@
     --muted-foreground: var(--color-brand-600);
     --border: var(--color-brand-300);
     --ring: var(--color-brand-600);
-  }
-}
-
-@media (width < 64rem) {
-  body:has([data-arcade-visible="true"]) [data-whatsapp-link] {
-    visibility: hidden;
-  }
-}
-
-@media (pointer: coarse), (max-width: 767px) {
-  [data-game],
-  [data-game] * {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-  }
-
-  [data-game] button {
-    touch-action: none;
   }
 }
 

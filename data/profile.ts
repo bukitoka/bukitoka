@@ -4,8 +4,8 @@ export const projects = [
     name: "WineAdore",
     category: "E-COMMERCE / FRONTEND",
     description:
-      "WineAdore brings together core e-commerce, store-credit rewards, a personal wine cellar, corkage, and events. I worked on the interfaces for these features as part of the customer-facing web application.",
-    outcome: "Initial page loads reduced by approximately 30%.",
+      "A wine e-commerce site I built from scratch on the frontend, with corkage and a personal wine cellar alongside the shop, store-credit rewards, and events.",
+    outcome: "Built from scratch, with corkage and a wine cellar.",
     stack: ["React 19", "TypeScript", "Custom SSR"],
     href: "https://wineadore.com",
     shot: {
@@ -15,8 +15,8 @@ export const projects = [
     kind: "wine",
     year: "2025–2026",
     notes: [
-      "Worked on core e-commerce interfaces, store-credit rewards, wine cellar, corkage, and events.",
-      "Custom SSR, code splitting, and asset optimization cut initial page load by approximately 30%.",
+      "Built the customer-facing web app from scratch: shop, corkage, wine cellar, store-credit rewards, and events.",
+      "Set up custom server-side rendering, code splitting, and asset optimization.",
     ],
   },
   {
@@ -46,10 +46,10 @@ export const experience = [
     role: "Frontend Web Developer",
     date: "MAY 2025 — SEP 2026",
     description:
-      "Developed and maintained WineAdore’s core e-commerce interfaces, store-credit rewards, wine cellar, corkage, and events. Custom SSR and asset optimization reduced initial page load by approximately 30%.",
+      "Built WineAdore’s wine e-commerce web app from scratch, including the corkage and wine cellar features.",
     highlights: [
-      "Developed and maintained customer-facing interfaces for core e-commerce, store-credit rewards, wine cellar, corkage, and events.",
-      "Improved load times and SEO with custom server-side rendering, code splitting, and asset optimization, reducing initial page load by approximately 30%.",
+      "Built the customer-facing wine e-commerce app from scratch, with corkage, wine cellar, store-credit rewards, and events.",
+      "Set up custom server-side rendering, code splitting, and asset optimization for load times and SEO.",
     ],
   },
   {
@@ -57,11 +57,11 @@ export const experience = [
     role: "Full Stack Developer",
     date: "JUN 2024 — MAY 2025",
     description:
-      "Worked on the ongoing maintenance of existing career sites and the company’s internal backoffice application. The role also included assisting with DevOps configuration in support of these applications.",
+      "Mostly maintained the company’s existing career sites and assisted with DevOps.",
     highlights: [
-      "Maintained existing career sites, with a focus on the continued upkeep of applications already in use.",
-      "Assisted with DevOps configuration as part of the work supporting the company’s applications.",
-      "Maintained the internal backoffice application alongside the career sites, covering both internal and public-facing applications.",
+      "Maintained existing career sites, keeping applications already in use running.",
+      "Assisted with DevOps configuration and support for those applications.",
+      "Also helped maintain the internal backoffice application.",
     ],
   },
   {

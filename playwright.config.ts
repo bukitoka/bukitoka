@@ -1,4 +1,4 @@
-import { defineConfig, devices } from "@playwright/test"
+import { defineConfig } from "@playwright/test"
 export default defineConfig({
   testDir: "./tests",
   testMatch: "**/*.spec.ts",
@@ -7,18 +7,7 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:3100",
     trace: "retain-on-failure",
   },
-  projects: [
-    {
-      name: "chrome",
-      testIgnore: "**/safari.spec.ts",
-      use: { channel: "chrome" },
-    },
-    {
-      name: "mobile-safari",
-      testMatch: "**/safari.spec.ts",
-      use: { ...devices["iPhone 13"], browserName: "webkit" },
-    },
-  ],
+  projects: [{ name: "chrome", use: { channel: "chrome" } }],
   webServer: {
     command: "bun run start --port 3100",
     url: "http://127.0.0.1:3100",
