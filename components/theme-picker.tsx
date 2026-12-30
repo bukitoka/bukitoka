@@ -37,7 +37,8 @@ export function ThemePicker() {
           onClick={() => setTheme(value)}
           aria-label={`${value === "system" ? "Device" : value} theme`}
           title={`${value === "system" ? "Device" : value} theme`}
-          className="grid size-11 place-items-center transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring data-[active=true]:bg-brand-300 data-[active=true]:text-brand-900"
+          // The chosen theme sits up from the row like the other main buttons.
+          className={`grid size-11 place-items-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring data-[active=true]:bg-brand-300 data-[active=true]:text-brand-900 ${mounted && theme === value ? "rubber" : ""}`}
           data-active={mounted && theme === value}
           aria-pressed={mounted && theme === value}
         >

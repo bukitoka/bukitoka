@@ -98,13 +98,13 @@ export function SiteNavigation() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
+          <ThemePicker />
           <Button asChild className="hidden min-h-11 px-4 lg:inline-flex">
             <a href="#contact">
               Hire me
               <ArrowUpRight size={14} />
             </a>
           </Button>
-          <ThemePicker />
         </div>
       </div>
     </header>

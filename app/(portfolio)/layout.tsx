@@ -1,10 +1,10 @@
 import type { ReactNode } from "react"
-import { GridBackground } from "@/components/grid-background"
+import { ContourBackground } from "@/components/contour-background"
 
 export default function PortfolioLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <GridBackground />
+      <ContourBackground />
       {children}
     </>
   )

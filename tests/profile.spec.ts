@@ -188,24 +188,27 @@ test("the mobile opening leads straight into the story", async ({ page }) => {
   await expect(latest).toHaveAttribute("open", "")
 })
 
-test("background grid animates quietly on desktop and stays static on phones or reduced motion", async ({
+test("background contours keep changing shape, and rest with reduced motion", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.goto("/")
-  const grid = page.locator("[data-grid-background]")
-  const trace = page.locator("[data-grid-trace]").first()
-  await expect(grid).toHaveAttribute("aria-hidden", "true")
-  await expect(grid).toHaveCSS("pointer-events", "none")
-  await expect(trace).toHaveCSS("animation-name", "grid-trace")
-  await expect(trace).toHaveCSS("animation-duration", "24s")
+  const map = page.locator("[data-contour-background]")
+  const summit = page.locator("[data-contour]").first()
+  const morph = page.locator("[data-contour] animate")
+  await expect(map).toHaveAttribute("aria-hidden", "true")
+  await expect(map).toHaveCSS("pointer-events", "none")
+  await expect(summit).toHaveCSS("animation-name", "creep")
+  await expect(summit).toHaveCSS("animation-duration", "34s")
+  await expect(morph).toHaveCount(27)
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(trace).toHaveCSS("animation-name", "none")
+  await expect(summit).toHaveCSS("animation-name", "creep")
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await expect(trace).toHaveCSS("animation-name", "none")
-  await expect(grid).toBeVisible()
+  await expect(summit).toHaveCSS("animation-name", "none")
+  await expect(morph).toHaveCount(0)
+  await expect(map).toBeVisible()
   await page.getByRole("link", { name: "Read the work", exact: true }).click()
   await expect(page).toHaveURL(/#work$/)
 })
@@ -324,7 +327,7 @@ test("resume stays light, works without JavaScript, and generates a fresh PDF do
   await expect(
     page.getByRole("link", { name: "Download PDF", exact: true }),
   ).toHaveAttribute("href", "/resume/pdf")
-  await expect(page.locator("[data-grid-background]")).toHaveCount(0)
+  await expect(page.locator("[data-contour-background]")).toHaveCount(0)
   await expect(page.locator("main")).not.toContainText("yopmail")
   await expect(page.locator("main")).not.toContainText("Password")
   for (const width of [320, 390, 768, 1440]) {

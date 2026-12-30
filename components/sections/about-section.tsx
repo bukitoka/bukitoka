@@ -62,20 +62,20 @@ export function AboutSection() {
         <a
           href="https://github.com/bukitoka"
           aria-label="GitHub profile"
-          className="grid size-11 place-items-center transition-colors hover:bg-muted"
+          className="grid size-11 place-items-center rounded-full transition-colors hover:bg-muted"
         >
           <GitHubIcon />
         </a>
         <a
           href="https://linkedin.com/in/kusumajy"
           aria-label="LinkedIn profile"
-          className="grid size-11 place-items-center transition-colors hover:bg-muted"
+          className="grid size-11 place-items-center rounded-full transition-colors hover:bg-muted"
         >
           <LinkedInIcon />
         </a>
         <EmailLink
           aria-label="Email Kusuma"
-          className="grid size-11 place-items-center transition-colors hover:bg-muted"
+          className="grid size-11 place-items-center rounded-full transition-colors hover:bg-muted"
         >
           <Mail size={20} />
         </EmailLink>

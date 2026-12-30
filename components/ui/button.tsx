@@ -4,12 +4,12 @@ import type { ComponentProps } from "react"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex min-h-12 items-center justify-center gap-3 border px-6 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex min-h-12 items-center justify-center gap-3 rounded-full border px-6 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "border-action bg-action text-action-foreground hover:border-action-hover hover:bg-action-hover focus-visible:outline-action",
+          "rubber border-transparent bg-action text-action-foreground hover:bg-action-hover focus-visible:outline-action",
         outline: "border-border bg-transparent text-foreground hover:bg-muted",
       },
     },

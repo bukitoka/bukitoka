@@ -29,15 +29,6 @@ export function HeroSection() {
             data-layer
             className="mt-6 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap md:mt-8"
           >
-            <Button asChild className="group px-4 sm:px-6">
-              <a href="#contact">
-                Hire me
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-                />
-              </a>
-            </Button>
             <Button asChild variant="outline" className="px-4 sm:px-6">
               <a href="#work">
                 Read the work
@@ -48,6 +39,18 @@ export function HeroSection() {
               <a href="/resume">
                 View résumé
                 <FileText size={16} />
+              </a>
+            </Button>
+            <Button
+              asChild
+              className="group px-4 min-[400px]:col-span-2 sm:px-6"
+            >
+              <a href="#contact">
+                Hire me
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                />
               </a>
             </Button>
           </div>
