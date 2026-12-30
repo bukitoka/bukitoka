@@ -192,7 +192,9 @@ html[data-stage] main section > h2 {
 
 @media (min-width: 1024px) {
   html[data-stage] [data-tone-art] {
-    max-height: calc(100vh - var(--hill) - 14rem);
+    /* The devices are about 1.7 wide to 1 tall, so this caps their height. */
+    max-width: calc((100vh - var(--hill) - 14rem) * 1.7);
+    margin-inline: auto;
   }
 }
 

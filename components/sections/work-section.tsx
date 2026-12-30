@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
-import Image from "next/image"
+import { Devices } from "@/components/devices"
 import { SectionLabel } from "@/components/sections/section-label"
 import { projects } from "@/data/profile"
 
@@ -39,14 +39,11 @@ export function WorkSection({ index }: { index: number }) {
             rel="noreferrer"
             aria-label={`Visit ${project.name}`}
             data-tone-art
-            className="group relative block aspect-[1.35] overflow-hidden bg-muted"
+            className="block"
           >
-            <Image
-              src={project.shot.src}
-              alt={project.shot.alt}
-              fill
-              sizes="(max-width: 1023px) 100vw, 55vw"
-              className="object-cover object-top"
+            <Devices
+              shot={project.shot}
+              phone={"phoneShot" in project ? project.phoneShot : undefined}
             />
           </a>
         </div>

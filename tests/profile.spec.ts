@@ -16,7 +16,7 @@ test("profile and resume are available without JavaScript", async ({
       .getByRole("heading", { name: "WineAdore", exact: true }),
   ).toBeVisible()
   await expect(
-    page.getByRole("heading", { name: /The release isn’t the end/ }),
+    page.getByRole("heading", { name: /You bring the problem/ }),
   ).toBeVisible()
   const response = await request.get("/resume/pdf")
   expect(response.status()).toBe(200)

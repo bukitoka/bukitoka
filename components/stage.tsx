@@ -272,15 +272,18 @@ function settle() {
   let last = window.scrollY
   let down = true
   let touching = false
+  // A click's own jump is not a scroll the reader stopped, even if it stalls.
+  let jumping = false
   let glide: ReturnType<typeof animate> | undefined
 
   function stop() {
+    jumping = false
     window.clearTimeout(timer)
     glide?.stop()
     glide = undefined
   }
   function finish() {
-    if (touching) return
+    if (touching || jumping) return
     const y = window.scrollY
     const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")]
     for (const [index, scene] of scenes.entries()) {
@@ -325,11 +328,17 @@ function settle() {
     scroll()
   }
 
+  function jump() {
+    stop()
+    jumping = true
+  }
+
   const passive = { passive: true }
   window.addEventListener("scroll", scroll, passive)
   window.addEventListener("wheel", stop, passive)
   window.addEventListener("keydown", stop)
   window.addEventListener("pointerdown", stop)
+  window.addEventListener("click", jump, true)
   window.addEventListener("touchstart", touchStart, passive)
   window.addEventListener("touchend", touchEnd, passive)
   window.addEventListener("touchcancel", touchEnd, passive)
@@ -339,6 +348,7 @@ function settle() {
     window.removeEventListener("wheel", stop)
     window.removeEventListener("keydown", stop)
     window.removeEventListener("pointerdown", stop)
+    window.removeEventListener("click", jump, true)
     window.removeEventListener("touchstart", touchStart)
     window.removeEventListener("touchend", touchEnd)
     window.removeEventListener("touchcancel", touchEnd)

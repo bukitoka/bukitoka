@@ -12,6 +12,10 @@ export const projects = [
       src: "/work/wineadore.jpg",
       alt: "WineAdore shop page with wine type and price filters",
     },
+    phoneShot: {
+      src: "/work/wineadore-phone.jpg",
+      alt: "WineAdore shop on a phone",
+    },
     kind: "wine",
     year: "2025–2026",
     notes: [
@@ -105,12 +109,12 @@ export const skills = [
   {
     title: "What people use",
     items:
-      "TypeScript · React · Next.js · TanStack Start · Tailwind CSS · TanStack Query · WordPress · Shopify · Motion · GSAP",
+      "TypeScript · React · Next.js · SolidJS · TanStack Start · Tailwind CSS · TanStack Query · WordPress · Shopify · Motion · GSAP",
   },
   {
     title: "What keeps it running",
     items:
-      "Python · Go · PHP · FastAPI · Django · Flask · Laravel · Gin · NestJS · Express.js · Fastify · Hono · Strapi · Payload CMS",
+      "TypeScript · Python · Go · PHP · FastAPI · Django · Laravel · Gin · NestJS · Express.js · Hono · Elysia · Strapi · Payload CMS · Odoo",
   },
   {
     title: "Where data lives",
@@ -118,7 +122,6 @@ export const skills = [
   },
   {
     title: "What joins it together",
-    items:
-      "Docker · AWS · GCP · Firebase · GitHub · GitLab · GitHub Actions · Sentry · Stripe · Midtrans · Xendit · Google Maps · Odoo · n8n · AI APIs",
+    items: "Docker · Linux · DevOps · AWS · GCP · n8n · AI APIs",
   },
 ]

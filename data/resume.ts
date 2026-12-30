@@ -25,13 +25,13 @@ export const resume = {
     {
       label: "Frontend",
       value:
-        "React, Next.js, TanStack Start, Tailwind CSS, TanStack Query, WordPress, Shopify, Vite with custom SSR",
+        "React, Next.js, SolidJS, TanStack Start, Tailwind CSS, TanStack Query, WordPress, Shopify, Vite with custom SSR",
     },
     { label: "Animation", value: "Motion, GSAP" },
     {
       label: "Backend",
       value:
-        "FastAPI, Django, Flask, Laravel, Gin (Gin Gonic), NestJS, Express.js, Fastify, Hono, Strapi, Payload CMS",
+        "FastAPI, Django, Laravel, Gin, NestJS, Express.js, Hono, Elysia, Strapi, Payload CMS, Odoo",
     },
     {
       label: "Data",
@@ -39,13 +39,11 @@ export const resume = {
     },
     {
       label: "Cloud & delivery",
-      value:
-        "AWS, GCP, Firebase, Docker, GitHub, GitLab, GitHub Actions, Sentry, unit and end-to-end testing",
+      value: "Linux, DevOps, Docker, AWS, GCP, unit and end-to-end testing",
     },
     {
       label: "Integrations",
-      value:
-        "Stripe, Midtrans, Xendit, Google Maps, Odoo, third-party APIs, AI APIs, n8n, webhooks",
+      value: "Third-party APIs, AI APIs, n8n, webhooks",
     },
   ],
   education: {
