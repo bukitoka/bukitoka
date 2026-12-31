@@ -1,17 +1,10 @@
 import localFont from "next/font/local"
 
-export const fixel = localFont({
-  src: [
-    { path: "./fonts/FixelText-Regular.woff2", weight: "400" },
-    { path: "./fonts/FixelText-Medium.woff2", weight: "500" },
-    { path: "./fonts/FixelText-SemiBold.woff2", weight: "600" },
-  ],
-  variable: "--font-fixel",
-  display: "swap",
-})
-
-export const display = localFont({
-  src: "./fonts/FixelDisplay-Medium.woff2",
-  variable: "--font-display",
+// One variable family for text and headings. Its optical size axis follows the
+// type size, so large headings tighten up on their own.
+export const bricolage = localFont({
+  src: "./fonts/BricolageGrotesque.woff2",
+  weight: "200 800",
+  variable: "--font-bricolage",
   display: "swap",
 })

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { display, fixel } from "@/app/fonts"
+import { bricolage } from "@/app/fonts"
 import { Providers } from "@/components/theme-picker"
 import "@fontsource/jetbrains-mono/400.css"
 import "@fontsource/jetbrains-mono/500.css"
@@ -23,7 +23,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fixel.variable} ${display.variable} dark`}
+      className={`${bricolage.variable} dark`}
       suppressHydrationWarning
     >
       <body className="relative isolate">

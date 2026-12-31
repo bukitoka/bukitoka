@@ -18,7 +18,7 @@ export function ContactSection() {
       <div className="relative lg:max-w-[68%]">
         <h2
           data-layer
-          className="pb-2 max-w-3xl font-heading text-[clamp(2.25rem,6vw,6rem)] leading-[0.98] tracking-[-0.065em]"
+          className="pb-2 max-w-3xl font-heading text-[clamp(2.25rem,6vw,6rem)] leading-[0.98] tracking-[-0.03em]"
         >
           What are you
           <br />

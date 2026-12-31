@@ -15,7 +15,7 @@ export function ExperienceSection() {
         <div className="self-start lg:sticky lg:top-24">
           <h2
             data-layer
-            className="pb-2 font-heading text-4xl sm:text-5xl tracking-[-0.055em] md:text-6xl"
+            className="pb-2 font-heading text-4xl sm:text-5xl tracking-[-0.025em] md:text-6xl"
           >
             How one role
             <br />

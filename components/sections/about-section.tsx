@@ -29,7 +29,7 @@ export function AboutSection() {
       <SectionLabel number="02">Why hire me</SectionLabel>
       <h2
         data-layer
-        className="max-w-4xl text-balance pb-2 font-heading text-4xl sm:text-5xl leading-[1.05] tracking-[-0.055em] md:text-6xl"
+        className="max-w-4xl text-balance pb-2 font-heading text-4xl sm:text-5xl leading-[1.05] tracking-[-0.025em] md:text-6xl"
       >
         You bring the problem. I work out the tech.
       </h2>

@@ -31,8 +31,8 @@
   --color-brand-800: #0b2b26;
   --color-brand-900: #051f20;
   --font-mono: "JetBrains Mono", monospace;
-  --font-sans: var(--font-fixel), sans-serif;
-  --font-heading: var(--font-display), sans-serif;
+  --font-sans: var(--font-bricolage), sans-serif;
+  --font-heading: var(--font-bricolage), sans-serif;
 }
 :root {
   --background: #eff8f1;
@@ -81,7 +81,7 @@
     margin: 0;
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-fixel), sans-serif;
+    font-family: var(--font-bricolage), sans-serif;
   }
   ::selection {
     background: #8eb69b;

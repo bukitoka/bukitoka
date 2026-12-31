@@ -14,22 +14,17 @@ import { resume } from "@/data/resume"
 const fontDirectory = path.join(process.cwd(), "assets/fonts")
 
 Font.register({
-  family: "Fixel",
+  family: "Bricolage",
   fonts: [
     {
-      src: path.join(fontDirectory, "FixelText-Regular.woff"),
+      src: path.join(fontDirectory, "BricolageGrotesque-Regular.woff"),
       fontWeight: 400,
     },
     {
-      src: path.join(fontDirectory, "FixelText-SemiBold.woff"),
+      src: path.join(fontDirectory, "BricolageGrotesque-SemiBold.woff"),
       fontWeight: 600,
     },
   ],
-})
-Font.register({
-  family: "Fixel Display",
-  src: path.join(fontDirectory, "FixelDisplay-Medium.woff"),
-  fontWeight: 500,
 })
 Font.register({
   family: "JetBrains Mono",
@@ -54,7 +49,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
     backgroundColor: colors.paper,
     color: colors.ink,
-    fontFamily: "Fixel",
+    fontFamily: "Bricolage",
     fontSize: 10,
     lineHeight: 1.35,
   },
@@ -67,8 +62,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   name: {
-    fontFamily: "Fixel Display",
-    fontWeight: 500,
+    fontFamily: "Bricolage",
+    fontWeight: 600,
     fontSize: 28,
     lineHeight: 0.98,
     letterSpacing: -0.5,

@@ -22,7 +22,7 @@ export function WorkSection({ index }: { index: number }) {
           <SectionLabel number="01">What happened next</SectionLabel>
           <h2
             data-layer
-            className="mb-8 pb-2 font-heading text-3xl leading-none tracking-[-0.045em] sm:text-4xl md:mb-10"
+            className="mb-8 pb-2 font-heading text-3xl leading-none tracking-[-0.02em] sm:text-4xl md:mb-10"
           >
             From loan forms to wine cellars.
           </h2>
@@ -50,7 +50,7 @@ export function WorkSection({ index }: { index: number }) {
         <div className="min-w-0 lg:col-span-5">
           <h3
             data-layer
-            className="font-heading text-6xl text-(--tone) leading-[0.9] tracking-[-0.06em] md:text-7xl xl:text-8xl"
+            className="font-heading text-6xl text-(--tone) leading-[0.9] tracking-[-0.03em] md:text-7xl xl:text-8xl"
           >
             {project.name}
           </h3>

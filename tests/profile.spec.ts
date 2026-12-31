@@ -27,7 +27,7 @@ test("profile and resume are available without JavaScript", async ({
   const pdf = await response.body()
   expect(pdf.subarray(0, 5).toString()).toBe("%PDF-")
   expect(pdf.toString("latin1")).toMatch(/\/Type \/Pages\s+\/Count 2/)
-  expect(pdf.toString("latin1")).toContain("FixelText-Regular")
+  expect(pdf.toString("latin1")).toContain("BricolageGrotesque")
   expect(pdf.toString("latin1")).toContain("JetBrainsMono-Regular")
   await context.close()
 })

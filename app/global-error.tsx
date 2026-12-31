@@ -1,7 +1,7 @@
 "use client"
 
 import ErrorPage from "@/app/error"
-import { display, fixel } from "@/app/fonts"
+import { bricolage } from "@/app/fonts"
 import { Providers } from "@/components/theme-picker"
 import "@fontsource/jetbrains-mono/400.css"
 import "./globals.css"
@@ -16,7 +16,7 @@ export default function GlobalError({
   return (
     <html
       lang="en"
-      className={`${fixel.variable} ${display.variable}`}
+      className={`${bricolage.variable}`}
       suppressHydrationWarning
     >
       <body>
