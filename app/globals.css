@@ -249,3 +249,12 @@ fieldset .rubber {
     transition-duration: 0.1s;
   }
 }
+
+/* No scrollbars: the hill shows how far along you are. Scrolling itself, by
+   wheel, touch or keyboard, is untouched. */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
