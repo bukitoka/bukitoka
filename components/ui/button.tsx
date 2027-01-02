@@ -10,7 +10,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "rubber border-transparent bg-action text-action-foreground hover:bg-action-hover focus-visible:outline-action",
-        outline: "border-border bg-transparent text-foreground hover:bg-muted",
+        outline:
+          "border-border bg-muted text-foreground hover:bg-[color-mix(in_oklab,var(--muted),var(--foreground)_8%)]",
       },
     },
     defaultVariants: { variant: "default" },

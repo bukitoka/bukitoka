@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
-import { Devices } from "@/components/devices"
+import { ProjectShots } from "@/components/project-shots"
 import { SectionLabel } from "@/components/sections/section-label"
 import { projects } from "@/data/profile"
 
@@ -33,19 +33,15 @@ export function WorkSection({ index }: { index: number }) {
           data-layer
           className={`min-w-0 lg:col-span-7 ${flipped ? "" : "lg:order-2"}`}
         >
-          <a
+          <ProjectShots
+            name={project.name}
             href={project.href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Visit ${project.name}`}
-            data-tone-art
-            className="block"
-          >
-            <Devices
-              shot={project.shot}
-              phone={"phoneShot" in project ? project.phoneShot : undefined}
-            />
-          </a>
+            shots={[
+              project.shot,
+              ...(("moreShots" in project && project.moreShots) || []),
+            ]}
+            phone={"phoneShot" in project ? project.phoneShot : undefined}
+          />
         </div>
         <div className="min-w-0 lg:col-span-5">
           <h3

@@ -225,8 +225,9 @@ html[data-stage] main section > h2 {
     box-shadow 0.2s,
     background-color 0.2s;
 }
-/* Shaded in the button's own green, not the action gold's brown. */
-fieldset .rubber {
+/* Green buttons are shaded in their own green, not the action gold's brown. */
+fieldset .rubber,
+.rubber.rubber-deep {
   --rubber-shade: 5 31 32;
 }
 .rubber:active {

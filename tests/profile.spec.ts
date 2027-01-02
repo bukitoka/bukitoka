@@ -267,6 +267,37 @@ test("hire me leads to contact and both projects show a screenshot", async ({
   await expect(page.locator("#contact").getByRole("heading")).toBeVisible()
 })
 
+test("the AutoCRM screenshots slide and can be paused", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" })
+  // Tall enough that the controls sit above the hill without scrolling further.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto("/")
+  await page.getByRole("button", { name: "Go to AutoCRM" }).click()
+  const shots = page.getByRole("group", { name: "AutoCRM screenshots" })
+  const deals = shots.getByRole("button", {
+    name: "AutoCRM deals board with stages",
+  })
+  const pause = shots.getByRole("button", { name: "Pause slideshow" })
+  // Clicking mid-jump would cut the smooth scroll short: wait until it lands.
+  await expect
+    .poll(() =>
+      pause.evaluate((button) => {
+        const box = button.getBoundingClientRect()
+        const x = box.x + box.width / 2
+        return button.contains(
+          document.elementFromPoint(x, box.y + box.height / 2),
+        )
+      }),
+    )
+    .toBe(true)
+  await pause.click()
+  await shots.getByRole("button", { name: "Next screenshot" }).click()
+  await expect(deals).toHaveAttribute("aria-current", "true")
+  await expect(
+    page.getByRole("img", { name: "AutoCRM deals board with stages" }),
+  ).toBeInViewport()
+})
+
 test("headings are in place at load and the role stops on full-stack", async ({
   page,
 }) => {
@@ -583,7 +614,10 @@ test("email is kept out and no phone number is served of served pages but work i
   await expect(
     page.getByRole("link", { name: "Email Kusuma" }),
   ).toHaveAttribute("href", /^mailto:/)
-  await expect(page.locator("#contact a[href^='mailto:']")).toContainText("@")
+  // The button and the three starting points are mail links too.
+  const mail = page.locator("#contact a[href^='mailto:']")
+  await expect(mail).toHaveCount(5)
+  await expect(mail.filter({ hasText: "@" })).toHaveCount(1)
   await page.goto("/resume")
   await expect(page.locator("address a[href^='mailto:']")).toContainText("@")
 })

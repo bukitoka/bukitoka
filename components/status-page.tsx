@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { EmailLink } from "@/components/contact"
+import { LogoMark } from "@/components/logo-mark"
 import { ThemePicker } from "@/components/theme-picker"
 import { Button } from "@/components/ui/button"
 
@@ -23,12 +24,7 @@ export function StatusPage({
           aria-label="Kusuma home"
           className="flex items-center gap-3"
         >
-          <span
-            aria-hidden="true"
-            className="grid size-10 place-items-center bg-primary font-heading text-2xl text-primary-foreground"
-          >
-            k.
-          </span>
+          <LogoMark />
           <span className="font-heading text-2xl tracking-tight sm:text-3xl">
             Kusuma
           </span>

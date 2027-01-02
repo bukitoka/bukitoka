@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { motion } from "motion/react"
 import { useEffect, useState } from "react"
+import { LogoMark } from "@/components/logo-mark"
 import { ThemePicker } from "@/components/theme-picker"
 import { Button } from "@/components/ui/button"
 import { useReducedMotion } from "@/lib/use-motion-preference"
@@ -48,9 +49,7 @@ export function SiteNavigation() {
           aria-label="Kusuma home"
           className="group flex items-center gap-3"
         >
-          <span className="grid size-10 place-items-center bg-primary font-heading text-2xl text-primary-foreground transition-transform duration-300 motion-safe:group-hover:-rotate-6">
-            k.
-          </span>
+          <LogoMark className="transition-transform duration-300 motion-safe:group-hover:-rotate-6" />
           <span className="font-heading text-2xl tracking-tight sm:text-3xl">
             Kusuma
           </span>

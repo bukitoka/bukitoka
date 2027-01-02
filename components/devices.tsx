@@ -1,12 +1,24 @@
 import Image from "next/image"
 
-type Shot = { src: string; alt: string }
+type Shot = { src: string; alt: string; bar?: string }
+
+/** Whether a slide is on screen or one step from it, counting the wrap. */
+const near = (index: number, active: number, count: number) =>
+  [0, 1, count - 1].includes((index - active + count) % count)
 
 /**
  * A project shown on the machines it runs on, drawn in CSS so it scales with
  * its column. Sizes are in cqw, a share of the frame's own width.
  */
-export function Devices({ shot, phone }: { shot: Shot; phone?: Shot }) {
+export function Devices({
+  shots,
+  active = 0,
+  phone,
+}: {
+  shots: Shot[]
+  active?: number
+  phone?: Shot
+}) {
   return (
     <div className="@container relative">
       <div className={phone ? "w-[90%]" : "w-full"}>
@@ -18,14 +30,31 @@ export function Devices({ shot, phone }: { shot: Shot; phone?: Shot }) {
                 <span className="absolute top-1/2 left-1/2 size-[0.6cqw] -translate-1/2 rounded-full bg-neutral-700" />
               </span>
             </div>
-            <div className="relative aspect-[16/10] bg-muted">
-              <Image
-                src={shot.src}
-                alt={shot.alt}
-                fill
-                sizes="(max-width: 1023px) 85vw, 45vw"
-                className="object-cover object-top"
-              />
+            <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+              <div
+                className="flex h-full transition-transform duration-700 ease-in-out motion-reduce:transition-none"
+                style={{ transform: `translateX(-${active * 100}%)` }}
+              >
+                {shots.map((shot, index) => (
+                  <div
+                    key={shot.src}
+                    aria-hidden={index !== active}
+                    className="relative h-full w-full shrink-0"
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      fill
+                      sizes="(max-width: 1023px) 85vw, 45vw"
+                      // The neighbours are fetched early, so none slides in blank.
+                      loading={
+                        near(index, active, shots.length) ? "eager" : "lazy"
+                      }
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -61,7 +90,10 @@ function IPhone15({ shot }: { shot: Shot }) {
           className={`absolute w-[0.55cqw] rounded-full bg-neutral-400 dark:bg-neutral-500 ${place}`}
         />
       ))}
-      <div className="relative aspect-[393/852] overflow-hidden rounded-[3.2cqw] bg-[#c76d7a]">
+      <div
+        className="relative aspect-[393/852] overflow-hidden rounded-[3.2cqw] bg-black"
+        style={{ backgroundColor: shot.bar }}
+      >
         {/* Status bar, 54 of 852 points, in the colour of the page below it */}
         <div aria-hidden="true" className="relative h-[6.34%]">
           <span className="absolute top-[20%] left-1/2 h-[68%] w-[32%] -translate-x-1/2 rounded-full bg-black" />

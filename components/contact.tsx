@@ -15,10 +15,15 @@ export function useContact(key: Parameters<typeof reveal>[0]) {
 }
 
 /** A mail link. Without children it shows the address itself. */
-export function EmailLink({ children, ...props }: ComponentProps<"a">) {
+export function EmailLink({
+  children,
+  subject,
+  ...props
+}: ComponentProps<"a"> & { subject?: string }) {
   const email = useContact("email")
+  const query = subject ? `?subject=${encodeURIComponent(subject)}` : ""
   return (
-    <a {...props} href={email ? `mailto:${email}` : undefined}>
+    <a {...props} href={email ? `mailto:${email}${query}` : undefined}>
       {children ?? (email || "Email me")}
     </a>
   )

@@ -9,12 +9,23 @@ export const projects = [
     stack: ["React 19", "TypeScript", "Custom SSR"],
     href: "https://wineadore.com",
     shot: {
-      src: "/work/wineadore.jpg",
+      src: "/work/wineadore-shop-2027.jpg",
       alt: "WineAdore shop page with wine type and price filters",
     },
+    moreShots: [
+      {
+        src: "/work/wineadore-home-2027.jpg",
+        alt: "WineAdore home page with a promotion banner",
+      },
+      {
+        src: "/work/wineadore-product-2027.jpg",
+        alt: "WineAdore page for a single red wine",
+      },
+    ],
     phoneShot: {
-      src: "/work/wineadore-phone.jpg",
+      src: "/work/wineadore-phone-2027.jpg",
       alt: "WineAdore shop on a phone",
+      bar: "#c76d7a",
     },
     kind: "wine",
     year: "2025–2026",
@@ -33,8 +44,32 @@ export const projects = [
     stack: ["FastAPI", "React", "PostgreSQL", "n8n"],
     href: "https://auto-crm-wheat.vercel.app/",
     shot: {
-      src: "/work/autocrm-dashboard.jpg",
+      src: "/work/autocrm-insights-dark.jpg",
       alt: "AutoCRM dashboard with pipeline and follow-ups",
+    },
+    // Further screens the laptop slides through after `shot`.
+    moreShots: [
+      {
+        src: "/work/autocrm-deals-dark.jpg",
+        alt: "AutoCRM deals board with stages",
+      },
+      {
+        src: "/work/autocrm-inbox-dark.jpg",
+        alt: "AutoCRM inbox with a WhatsApp conversation",
+      },
+      {
+        src: "/work/autocrm-assistant-dark.jpg",
+        alt: "AutoCRM assistant asking what to work on",
+      },
+      {
+        src: "/work/autocrm-calendar-dark.jpg",
+        alt: "AutoCRM calendar for the month",
+      },
+    ],
+    phoneShot: {
+      src: "/work/autocrm-phone-dark.jpg",
+      alt: "AutoCRM on a phone",
+      bar: "#1a1a1c",
     },
     kind: "crm",
     year: "2026",
