@@ -7,7 +7,9 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:3100",
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chrome", use: { channel: "chrome" } }],
+  // Playwright’s own build, so no installed browser is needed:
+  // bunx playwright install --only-shell chromium
+  projects: [{ name: "chromium" }],
   webServer: {
     command: "bun run start --port 3100",
     url: "http://127.0.0.1:3100",
